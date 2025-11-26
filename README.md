@@ -130,9 +130,7 @@
 
 > 注：参数类型一定要写对，根据你的实际接口传参类型，对应的 header 也要变更
 >
-> data 对应的header为 Content-Type:application/x-www-form-urlencoded;charset=UTF-8
-> json  对应的header为 Content-Type:application/json;charset=UTF-8
-> files  文件提交对应的header为 Content-type:multipart/form-data; charset=utf-8
+> data对应的header为`Content-Type:application/x-www-form-urlencoded;charset=UTF-8`，json对应的header为`Content-Type:application/json;charset=UTF-8`，files文件提交对应的header为`Content-type:multipart/form-data; charset=utf-8`
 
 ## 5. 注意事项
 
