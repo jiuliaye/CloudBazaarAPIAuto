@@ -3,13 +3,13 @@
 ## 1. 框架结构
 
 - base 基础类封装
-  - 以 apiutil_business.py 为例，该模块中封装了将用例的 yaml 文件解析为请求四要素的方法，是 business 测试用例的基础类
+  - 以 apiutil_business.py 为例，该模块中封装了将测试用例的 yaml 文件解析为请求四要素的方法，是 business 测试用例的基础类
 - common  公共方法封装（大量可复用的工具函数）
   - 以 sendrequest.py 为例，该模块封装了 get/post 等发送请求的可复用的工具函数
 - conf  存放全局配置文件目录
   - config.ini 存放一些随时可能会更改的数据，如连接配置信息，通过 operationConfig.py 读取
   - setting.py 存放项目常量和路径，是项目中不常变动的基础设置，其他模块直接 import 即可
-- data  存放测试数据路径，用于接口测试自动化的参数化和数据驱动
+- data  存放测试数据目录，用于接口测试自动化的参数化和数据驱动
 - logs  存放测试日志目录
 - report    测试报告生成目录，目前支持生成两种形式的报告（allure/html）
 - testcase  存放测试用例文件目录
@@ -117,7 +117,7 @@
 
 ## 4. 接口参数类型
 
-- 参数类型主要有：`params、data、json`（只能填这三个其中一个，根据接口接口的请求方式、参数类型选择）
+- 参数类型主要有：`params、data、json`（只能填这三个其中一个，根据接口的请求方式、参数类型选择）
 
 - post请求：
 
@@ -128,7 +128,7 @@
 - get请求：
   - 1. url传参 ---> params
 
-> 注：参数类型一定要写对，根据你的实际接口传参类型，对应的 header 也要变更
+> 注：参数类型一定要写对，根据你的实际接口传参类型，对应的header也要变更
 >
 > data对应的header为`Content-Type:application/x-www-form-urlencoded;charset=UTF-8`，json对应的header为`Content-Type:application/json;charset=UTF-8`，files文件提交对应的header为`Content-type:multipart/form-data; charset=utf-8`
 
@@ -141,8 +141,8 @@
 
 根目录下的`environment.xml`、`environment.properties`是测试报告的显示环境配置
 
-1. 可根据需要选择其中一种，建议使用xml格式，因为在报告中可显示中文，.properties格式在报告中中文会乱码
+1. 可根据需要选择其中一种，建议使用xml格式，因为在报告中可显示中文，`.properties`格式在报告中中文会乱码
 2. 内容可自定义编写，格式保持正确即可
-3. 在执行`pytest`命令生成allure报告的时候，经常会加` --clean-alluredir`参数，其功能即是清除之前创建的`allure`测试报告原始数据（会将测试报告原始数据文件夹下的文件全部清空），即此命令同样会将 `environment.properties` 文件删除。
-   - 为防止` environment.properties/environment.xml `文件被删掉，可以先把该目录放在项目根目录。
-   - 执行完`run.py`第一行代码后将` environment.properties `文件再`copy `到 `allure`测试报告原始数据目录`（report/temp）`。
+3. 在执行`pytest`命令生成allure报告的时候，经常会加`--clean-alluredir`参数，其功能即是清除之前创建的`allure`测试报告原始数据（会将测试报告原始数据文件夹下的文件全部清空），即此命令同样会将 `environment.properties` 文件删除。
+   - 为防止`environment.properties/environment.xml`文件被删掉，可以先把该文件放在项目根目录。
+   - 执行完`run.py`第一行代码后将`environment.properties`文件再`copy`到 `allure`测试报告原始数据目录`（report/temp）`。
